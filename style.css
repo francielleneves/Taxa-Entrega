@@ -1,0 +1,180 @@
+/* =========================================================
+   estilo.css — Estilos da página
+   ========================================================= */
+
+:root {
+  /* Tema "tempo seco" (padrão) */
+  --bg: #f3efe6;
+  --card: #ffffff;
+  --ink: #1b2620;
+  --muted: #6b7a72;
+  --line: #e4ded0;
+  --accent: #f5b841;      /* amarelo sol */
+  --accent-ink: #4a3b12;
+}
+
+/* Quando está chovendo, trocamos as cores para tons de azul/chuva */
+body.chovendo {
+  --bg: #dce6f0;
+  --accent: #4a7bc4;      /* azul chuva */
+  --accent-ink: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: background 0.4s ease;
+}
+
+.card {
+  background: var(--card);
+  width: 100%;
+  max-width: 460px;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(27, 38, 32, 0.12);
+  border: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  margin: 6px 0 24px;
+  font-weight: 700;
+}
+
+.campo { margin-bottom: 22px; }
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+/* Campo de digitação da distância */
+input[type="number"] {
+  width: 100%;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.2s ease, background 0.4s ease;
+}
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Botão de chuva (toggle) */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: background 0.4s ease;
+}
+
+.toggle .rotulo { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.toggle .emoji { font-size: 1.3rem; }
+
+.switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider-btn {
+  position: absolute; inset: 0;
+  background: #cdd3ce;
+  border-radius: 30px;
+  transition: background 0.3s ease;
+}
+.slider-btn::before {
+  content: "";
+  position: absolute;
+  height: 24px; width: 24px;
+  left: 3px; top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.switch input:checked + .slider-btn { background: var(--accent); }
+.switch input:checked + .slider-btn::before { transform: translateX(22px); }
+
+/* Botão calcular */
+.botao {
+  width: 100%;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+.botao:hover { opacity: 0.9; }
+.botao:active { transform: scale(0.98); }
+
+/* Resultado */
+.resultado {
+  margin-top: 28px;
+  border-top: 1px dashed var(--line);
+  padding-top: 24px;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.linha span:last-child { color: var(--ink); font-weight: 500; }
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 16px;
+  padding: 18px 20px;
+  background: var(--accent);
+  border-radius: 14px;
+  color: var(--accent-ink);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+.total .rotulo-total { font-weight: 600; font-size: 0.95rem; }
+.total .preco {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.9rem;
+}
+
+@media (max-width: 480px) {
+  .card { padding: 24px; }
+  h1 { font-size: 1.45rem; }
+}
